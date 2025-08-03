@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Snapchat Username File - Mason Sites 0.5</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 40px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #0f0;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+      color: #0f0;
+    }
+
+    .box {
+      border: 2px solid #0f0;
+      padding: 30px;
+      display: inline-block;
+      margin-top: 30px;
+      background: #000;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Snapchat Username File</h1>
+  <h3>Mason Sites 0.5</h3>
+
+  <div class="box">
+    <p>Search for Snapchat usernames by First & Last Name</p>
+    <input type="text" id="firstName" placeholder="First Name">
+    <input type="text" id="lastName" placeholder="Last Name">
+    <br>
+    <button onclick="searchUser()">Search Username</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const fakeDatabase = {
+      "isaac hinman": "isaac.hinman",
+      "mason pachon": "jll257877",
+      "willie cech": "williecech"
+    };
+
+    function searchUser() {
+      const first = document.getElementById("firstName").value.trim().toLowerCase();
+      const last = document.getElementById("lastName").value.trim().toLowerCase();
+      const fullName = first + " " + last;
+
+      const resultBox = document.getElementById("result");
+
+      if (fakeDatabase[fullName]) {
+        resultBox.innerHTML = `<strong>Username:</strong> ${fakeDatabase[fullName]}`;
+      } else {
+        resultBox.innerHTML = `<span style="color:red;">No username found for "${first} ${last}"</span>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
